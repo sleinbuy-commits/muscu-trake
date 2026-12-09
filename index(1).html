@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Suivi musculation</title>
+<meta name="claude:search" content="Carnet de suivi de musculation pour téléphone : programme en 4 séances (pecs, dos, jambes et épaules, bras) où l’on note ses charges et ses répétitions et où l’on retrouve la dernière séance. Aussi appelé tracker de charges ou carnet d’entraînement.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--ac:#d9480f;--acbg:#fff0e8;--bd:#e3e1d9;--ok:#2b8a3e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#232321;--tx:#f0efe9;--mut:#a3a199;--ac:#ff8a4c;--acbg:#3a2418;--bd:#38372f;--ok:#69db7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--card:#232321;--tx:#f0efe9;--mut:#a3a199;--ac:#ff8a4c;--acbg:#3a2418;--bd:#38372f;--ok:#69db7c;color-scheme:dark}
+*{box-sizing:border-box}
+:root{--c8:#e4eff8;--t8:#2a6f9e;--c10:#e3f3e8;--t10:#2f7d45;--c12:#efe8f8;--t12:#7a4db3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c8:#1f3340;--t8:#7bb6e0;--c10:#1f3a28;--t10:#7ccf93;--c12:#33284a;--t12:#b99af0}}
+:root[data-theme="dark"]{--c8:#1f3340;--t8:#7bb6e0;--c10:#1f3a28;--t10:#7ccf93;--c12:#33284a;--t12:#b99af0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:40px}
+header{padding:16px 16px 4px}
+h1{font-size:22px;margin:0;letter-spacing:-.3px}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr) 1.7fr;gap:8px;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 4px;font-size:15px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.title{padding:0 16px;font-weight:700;font-size:18px;color:var(--ac)}
+.meta{padding:0 16px 8px;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:14px;margin:10px 16px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ex{font-weight:700}
+.tgt{color:var(--mut);font-size:13px}
+.last{font-size:13px;margin:6px 0;padding:6px 8px;background:var(--acbg);border-radius:8px}
+.up{color:var(--ok);font-weight:700;font-size:13px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin:6px 0 4px}
+.row.t{grid-template-columns:52px 1fr}
+.row span{color:var(--mut);font-size:13px}
+input{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);text-align:center}
+.q{display:grid;grid-template-columns:52px repeat(3,1fr) 62px;gap:8px;align-items:center;margin:0 0 10px}.pi{padding:8px 4px;font-size:14px}input:focus{outline:2px solid var(--ac);border-color:transparent}.q span{color:var(--mut);font-size:13px}.qb{padding:10px 0;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.qb.b8{background:var(--c8);color:var(--t8)}.qb.b10{background:var(--c10);color:var(--t10)}.qb.b12{background:var(--c12);color:var(--t12)}.qb.b8.on{background:var(--t8);color:var(--bg)}.qb.b10.on{background:var(--t10);color:var(--bg)}.qb.b12.on{background:var(--t12);color:var(--bg)}
+.save{width:100%;margin-top:6px;padding:11px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.save.done{background:var(--ok)}
+.gb{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;font-weight:600;cursor:pointer}.gb.wide{display:block;width:calc(100% - 32px);margin:12px 16px}.edbar{display:grid;gap:8px;margin:12px 16px}.ed .two{display:grid;grid-template-columns:80px 1fr auto;gap:8px;align-items:center}.ed input{text-align:left;margin:4px 0}
+.lk{display:flex;gap:16px;margin:2px 0 6px}.lk a{color:var(--ac);font-size:13px;font-weight:600;text-decoration:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.shb{border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.shp{margin-top:10px;padding:10px;background:var(--acbg);border-radius:10px;font-size:13px}.shp[hidden]{display:none}.shp input{margin:6px 0;font-size:13px}
+.ch{width:100%;height:auto;margin-top:8px}
+.foot{padding:8px 16px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="hd"><h1>Suivi musculation</h1><button class="shb" id="sh" type="button">Partager</button></div><div class="sub" id="st">Données enregistrées sur cet appareil</div><div class="shp" id="shp" hidden></div></header>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+<div class="foot">Quand tu atteins le haut des répétitions sur toutes les séries, monte la charge de 2 à 5 %. Les chiffres de la dernière séance s’affichent en orange.</div>
+<script>
+var DAYS=[
+{id:"S1",t:"Pecs + triceps",d:"≈ 1h15",x:[
+["Développé couché barre",4,"6-8","milieu des pecs"],
+["Développé incliné haltères 30°",4,"8-10","haut des pecs"],
+["Écartés haltères sur banc plat",3,"10-12","milieu des pecs, étirement"],
+["Dips buste penché",3,"8-12","bas des pecs"],
+["Pec deck",3,"12-15","étirement, tout le pec"],
+["Extension poulie basse, corde",3,"10-12","triceps, longue portion"],
+["Extension poulie à la barre",3,"10-12","triceps, chef latéral"]]},
+{id:"S2",t:"Dos + biceps + abdos",d:"≈ 1h30",x:[
+["Tirage vertical + tractions",4,"6-10","largeur, grand dorsal"],
+["Rowing barre ou haltère",4,"8-10","épaisseur du dos"],
+["Tirage horizontal prise serrée",3,"10-12","milieu du dos"],
+["Face pull",3,"15","arrière d’épaule, trapèzes"],
+["Curl incliné haltères",3,"10-12","biceps, longue portion"],
+["Curl marteau",3,"10-12","brachial"],
+["Crunch avec disque sur la poitrine",3,"12-15","abdos, haut (tapis + disque)"],
+["Relevé de jambes au sol",3,"12-15","abdos, bas (tapis)"],
+["Russian twist avec disque",3,"16-20","obliques (tapis + disque)"],
+["Dead bug",3,"10-12","abdos profonds, par côté (tapis)"]]},
+{id:"S3",t:"Jambes + épaules",d:"≈ 1h30",x:[
+["Squat ou presse à cuisses",4,"6-10","quadriceps, fessiers"],
+["Soulevé de terre roumain",3,"8-10","ischios, fessiers, lombaires"],
+["Split squat bulgare",3,"8-10","par jambe"],
+["Leg curl",3,"10-12","ischios"],
+["Développé militaire haltères",3,"8-10","épaules, avant et milieu"],
+["Élévations latérales",4,"12-15","épaule, faisceau latéral"],
+["Oiseau (arrière d’épaule)",3,"12-15","épaule, faisceau arrière"]]},
+{id:"S4",t:"Pecs (volume) + bras",d:"≈ 1h15",x:[
+["Développé incliné machine",3,"8-10","haut des pecs"],
+["Écartés inclinés haltères",3,"10-12","haut des pecs"],
+["Développé décliné machine",3,"10-12","bas des pecs"],
+["Haussements d’épaules",3,"12-15","trapèzes supérieurs"],
+["Curl barre EZ prise large",3,"10-12","biceps, courte portion"],
+["Curl poulie basse",3,"12-15","biceps, tension continue"],
+["Extension au-dessus de la tête",3,"10-12","triceps, longue portion"],
+["Extension poulie haute, paumes vers le haut",3,"10-12","triceps, chef médial"]]}
+];
+DAYS.push({id:"P",t:"Progression",d:"",x:[]});
+var ORIG=JSON.stringify(DAYS),editing=false,resetAsk=false;
+var data={},cur="S1",dbDoc=null,LS="gymlog1";
+try{var raw=localStorage.getItem(LS);if(raw)data=JSON.parse(raw)||{};}catch(e){}
+applyProg();
+function today(){var n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}
+function fmtDate(s){var p=s.split("-");return p[2]+"/"+p[1];}
+function lastOf(n){var a=data[n];return a&&a.length?a[a.length-1]:null;}
+function lastTxt(l,unit){if(!l)return"Pas encore de séance enregistrée";return"Dernière fois ("+fmtDate(l.d)+") : "+l.s.map(function(x){return unit?x[1]+" s":(x[0]||0)+" kg × "+x[1];}).join(" · ");}
+function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(data));}catch(e){}
+  if(dbDoc){try{dbDoc.set({json:JSON.stringify(data)}).catch(function(){});}catch(e){}}
+}
+function hint(l,ex){
+  var top=parseInt(ex[2].split("-").pop(),10);
+  if(!l||ex[4]||l.s.length<ex[1])return"";
+  for(var i=0;i<l.s.length;i++){if(!(l.s[i][1]>=top))return"";}
+  return"↑ Objectif atteint : monte la charge cette fois";
+}
+var LINK="https://claude.ai/artifact/11Y2tEQP8UMuFYDKvDpQD7";
+function sharePanel(){
+  var p=document.getElementById("shp");p.hidden=false;p.textContent="";
+  var t=document.createElement("div");t.textContent="Copie ce lien et envoie-le à ton ami :";p.appendChild(t);
+  var i=document.createElement("input");i.type="text";i.readOnly=true;i.value=LINK;i.onfocus=function(){i.select();};p.appendChild(i);
+  var n=document.createElement("div");n.textContent="S’il ne peut pas l’ouvrir, le partage n’est pas activé sur ton compte Claude.";p.appendChild(n);
+  try{navigator.clipboard.writeText(LINK).then(function(){t.textContent="Lien copié. Envoie-le à ton ami :";}).catch(function(){});}catch(e){}
+}
+function share(){
+  try{
+    if(navigator.share){navigator.share({title:"Suivi musculation",text:"Mon carnet d’entraînement",url:LINK}).catch(function(e){if(!e||e.name!=="AbortError")sharePanel();});return;}
+  }catch(e){}
+  sharePanel();
+}
+document.getElementById("sh").onclick=share;
+function tabs(){
+  var t=document.getElementById("tabs");t.textContent="";
+  DAYS.forEach(function(d){
+    var b=document.createElement("button");b.className="tab"+(d.id===cur?" on":"");b.textContent=d.id==="P"?"Progrès":d.id;
+    b.onclick=function(){cur=d.id;if(editing){editing=false;saveProg();}tabs();render();window.scrollTo(0,0);};t.appendChild(b);
+  });
+}
+var GUIDES={
+"Split squat bulgare":"https://www.litobox.com/exercice-squat-bulgare",
+"Dead bug":"https://www.curso.run/strength-exercises/dead-bug",
+"Extension poulie haute, paumes vers le haut":"https://www.fitnessheroes.fr/triceps-poulie/"
+};
+function card(ex){
+  var unit=ex[4],l=lastOf(ex[0]);
+  var c=document.createElement("div");c.className="card";
+  var h=document.createElement("div");h.className="ex";h.textContent=ex[0];c.appendChild(h);
+  var g=document.createElement("div");g.className="tgt";g.textContent=ex[1]+" × "+ex[2]+(unit?" s":"")+" · "+ex[3];c.appendChild(g);
+  var lk=document.createElement("div");lk.className="lk";
+  var yv=document.createElement("a");yv.href="https://www.youtube.com/results?search_query="+encodeURIComponent("technique "+ex[0]);yv.target="_blank";yv.rel="noopener";yv.textContent="▶ Vidéo";lk.appendChild(yv);
+  if(GUIDES[ex[0]]){var gd=document.createElement("a");gd.href=GUIDES[ex[0]];gd.target="_blank";gd.rel="noopener";gd.textContent="Guide";lk.appendChild(gd);}
+  c.appendChild(lk);
+  var lt=document.createElement("div");lt.className="last";lt.textContent=lastTxt(l,unit);c.appendChild(lt);
+  var hi=hint(l,ex);
+  if(hi){var u=document.createElement("div");u.className="up";u.textContent=hi;c.appendChild(u);}
+  var ins=[];
+  for(var i=0;i<ex[1];i++){
+    let r=document.createElement("div");r.className="row"+(unit?" t":"");
+    let sp=document.createElement("span");sp.textContent="Série "+(i+1);r.appendChild(sp);
+    let w=null;
+    if(!unit){w=document.createElement("input");w.type="text";w.inputMode="decimal";w.placeholder=l&&l.s[i]?String(l.s[i][0]):"kg";r.appendChild(w);}
+    let p=document.createElement("input");p.type="text";p.inputMode="numeric";p.placeholder=l&&l.s[i]?String(l.s[i][1]):(unit?"secondes":"reps");if(unit)r.appendChild(p);
+    ins.push([w,p]);c.appendChild(r);
+    if(!unit){
+      let q=document.createElement("div");q.className="q";
+      let ql=document.createElement("span");ql.textContent="Reps";q.appendChild(ql);
+      let sync=function(){var bs=q.querySelectorAll("button");for(var k=0;k<bs.length;k++){bs[k].className="qb b"+bs[k].textContent+(bs[k].textContent===p.value?" on":"");}};
+      [8,10,12].forEach(function(n){var b=document.createElement("button");b.type="button";b.className="qb b"+n;b.textContent=String(n);b.onclick=function(){p.value=String(n);sync();};q.appendChild(b);});
+      p.addEventListener("input",sync);
+      p.className="pi";q.appendChild(p);c.appendChild(q);
+    }
+  }
+  var bt=document.createElement("button");bt.className="save";bt.textContent="Enregistrer";
+  bt.onclick=function(){
+    var s=[],any=false;
+    ins.forEach(function(x){
+      var kg=x[0]?parseFloat(String(x[0].value).replace(",",".")):0;
+      var rp=parseInt(x[1].value,10);
+      if(isNaN(kg))kg=0;
+      if(!isNaN(rp)){any=true;s.push([kg,rp]);}
+    });
+    if(!any)return;
+    var a=data[ex[0]]||[];
+    if(a.length&&a[a.length-1].d===today())a.pop();
+    a.push({d:today(),s:s});
+    data[ex[0]]=a.slice(-30);
+    persist();
+    lt.textContent=lastTxt(lastOf(ex[0]),unit);
+    bt.textContent="✓ Enregistré";bt.className="save done";
+    setTimeout(function(){bt.textContent="Enregistrer";bt.className="save";},1800);
+  };
+  c.appendChild(bt);
+  return c;
+}
+function chart(vals){
+  var NS="http://www.w3.org/2000/svg",W=300,H=90,P=8;
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);if(mx===mn){mx+=1;mn-=1;}
+  var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 "+W+" "+H);s.setAttribute("class","ch");
+  var pts=vals.map(function(v,i){return[P+(W-2*P)*(vals.length===1?0.5:i/(vals.length-1)),H-P-(H-2*P)*(v-mn)/(mx-mn)];});
+  var pl=document.createElementNS(NS,"polyline");
+  pl.setAttribute("points",pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "));
+  pl.style.fill="none";pl.style.stroke="var(--ac)";pl.style.strokeWidth="2.5";pl.style.strokeLinejoin="round";
+  s.appendChild(pl);
+  pts.forEach(function(p){var ci=document.createElementNS(NS,"circle");ci.setAttribute("cx",p[0]);ci.setAttribute("cy",p[1]);ci.setAttribute("r","3.5");ci.style.fill="var(--ac)";s.appendChild(ci);});
+  return s;
+}
+function pcard(ex,sid){
+  var arr=data[ex[0]];
+  var useKg=arr.some(function(e){return e.s.some(function(x){return x[0]>0;});});
+  var vals=arr.map(function(e){return useKg?Math.max.apply(null,e.s.map(function(x){return x[0];})):e.s.reduce(function(a,x){return a+x[1];},0);});
+  var c=document.createElement("div");c.className="card";
+  var h=document.createElement("div");h.className="ex";h.textContent=ex[0];c.appendChild(h);
+  var u=useKg?" kg":" reps";
+  var l=vals[vals.length-1],df=Math.round((l-vals[0])*10)/10;
+  var g=document.createElement("div");g.className="tgt";
+  g.textContent=sid+" · "+arr.length+" séance"+(arr.length>1?"s":"")+" · "+l+u+(arr.length>1?" ("+(df>0?"+":"")+df+u+" depuis le "+fmtDate(arr[0].d)+")":"");
+  c.appendChild(g);
+  if(arr.length>1)c.appendChild(chart(vals));
+  return c;
+}
+function prog(a){
+  var t=document.createElement("div");t.className="title";t.textContent="Progression";a.appendChild(t);
+  var list=[];
+  DAYS.forEach(function(d){d.x.forEach(function(ex){if(data[ex[0]]&&data[ex[0]].length)list.push([ex,d.id]);});});
+  var m=document.createElement("div");m.className="meta";
+  m.textContent=list.length?"Charge maximale par séance (ou total de reps quand il n’y a pas de charge)":"Rien à afficher pour l’instant. Enregistre une première séance et tes courbes apparaîtront ici.";
+  a.appendChild(m);
+  list.forEach(function(p){a.appendChild(pcard(p[0],p[1]));});
+}
+function fld(v,ph,fn,mode){var i=document.createElement("input");i.type="text";i.value=v;i.placeholder=ph;if(mode)i.inputMode=mode;i.oninput=function(){fn(i.value);};return i;}
+function gbtn(txt,fn){var b=document.createElement("button");b.type="button";b.className="gb";b.textContent=txt;b.onclick=fn;return b;}
+function saveProg(){data.__prog=JSON.parse(JSON.stringify(DAYS.filter(function(x){return x.id!=="P";})));persist();}
+function applyProg(){
+  if(!data.__prog||!data.__prog.length)return;
+  DAYS.length=0;
+  data.__prog.forEach(function(x){DAYS.push(x);});
+  DAYS.push({id:"P",t:"Progression",d:"",x:[]});
+}
+function editor(a,d){
+  var t=document.createElement("div");t.className="title";t.textContent="Modifier "+d.id;a.appendChild(t);
+  var m=document.createElement("div");m.className="meta";m.textContent="Change le nom, les séries et les reps. Tes charges restent liées au nom de l’exercice.";a.appendChild(m);
+  var c0=document.createElement("div");c0.className="card ed";
+  c0.appendChild(fld(d.t,"Nom de la séance",function(v){d.t=v;}));
+  a.appendChild(c0);
+  d.x.forEach(function(ex,i){
+    var c=document.createElement("div");c.className="card ed";
+    c.appendChild(fld(ex[0],"Nom de l’exercice",function(v){ex[0]=v;}));
+    var r=document.createElement("div");r.className="two";
+    r.appendChild(fld(String(ex[1]),"Séries",function(v){ex[1]=Math.max(1,Math.min(8,parseInt(v,10)||1));},"numeric"));
+    r.appendChild(fld(ex[2],"Reps (ex. 8-10)",function(v){ex[2]=v;}));
+    r.appendChild(gbtn("✕",function(){d.x.splice(i,1);render();}));
+    c.appendChild(r);a.appendChild(c);
+  });
+  var row=document.createElement("div");row.className="edbar";
+  row.appendChild(gbtn("+ Ajouter un exercice",function(){d.x.push(["Nouvel exercice",3,"8-12",""]);render();}));
+  var ok=document.createElement("button");ok.type="button";ok.className="save";ok.textContent="Terminer et enregistrer";
+  ok.onclick=function(){editing=false;resetAsk=false;saveProg();render();window.scrollTo(0,0);};
+  row.appendChild(ok);
+  row.appendChild(gbtn(resetAsk?"Confirmer : tout remettre comme au départ":"Rétablir le programme d’origine",function(){
+    if(!resetAsk){resetAsk=true;render();return;}
+    DAYS.length=0;JSON.parse(ORIG).forEach(function(x){DAYS.push(x);});
+    delete data.__prog;persist();resetAsk=false;editing=false;tabs();render();
+  }));
+  a.appendChild(row);
+}
+function render(){
+  var d=DAYS.filter(function(x){return x.id===cur;})[0];
+  var a=document.getElementById("app");a.textContent="";
+  if(cur==="P"){prog(a);return;}
+  if(editing){editor(a,d);return;}
+  var t=document.createElement("div");t.className="title";t.textContent=d.id+" : "+d.t;a.appendChild(t);
+  var m=document.createElement("div");m.className="meta";m.textContent="Durée estimée "+d.d+" · "+d.x.length+" exercices";a.appendChild(m);
+  d.x.forEach(function(ex){a.appendChild(card(ex));});
+  var eb=gbtn("✎ Modifier cette séance",function(){editing=true;render();window.scrollTo(0,0);});eb.className="gb wide";a.appendChild(eb);
+}
+tabs();render();
+(async function(){
+  try{
+    if(!window.claude)return;
+    var db=await claude.use("db"),user=await claude.use("user");
+    if(!db||!user)return;
+    var id=await user.id();
+    dbDoc=db.collection("data/users/"+id).doc("tracker");
+    var snap=await dbDoc.get();
+    if(snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){
+      var j=JSON.parse(snap.data().json||"{}");
+      data=j;try{localStorage.setItem(LS,JSON.stringify(data));}catch(e){}applyProg();
+      render();
+    }
+    document.getElementById("st").textContent="Données synchronisées sur ton compte";
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
